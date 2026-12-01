@@ -88,10 +88,11 @@ export default function ProjectModal({
         <p className="project-modal__pitch">{rich(p.fullDescription ?? p.description)}</p>
         {p.note ? <p className="project-modal__note">{rich(p.note)}</p> : null}
 
-        {p.technical || p.fullTechnical || p.points?.length ? (
+        {p.technical || p.fullTechnical || p.technicalNote || p.points?.length ? (
           <section className="project-modal__section">
             <h3>Technical</h3>
             {p.fullTechnical || p.technical ? <p>{rich(p.fullTechnical ?? p.technical ?? "")}</p> : null}
+            {p.technicalNote ? <p className="project-modal__note">{rich(p.technicalNote)}</p> : null}
             {p.points?.length ? (
               <ul>
                 {p.points.map((pt) => (

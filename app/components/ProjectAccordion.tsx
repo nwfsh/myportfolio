@@ -325,6 +325,9 @@ export default function ProjectAccordion({
                   </div>
                 </div>
                 {p.note ? <p className="pa-note">{rich(p.note)}</p> : null}
+                {view === "technical" && p.technicalNote ? (
+                  <p className="pa-note">{rich(p.technicalNote)}</p>
+                ) : null}
                 {/* Bullet points only appear in the pop-up. */}
                 {p.points?.length ? (
                   <button
