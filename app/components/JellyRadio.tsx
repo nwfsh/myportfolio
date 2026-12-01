@@ -45,6 +45,8 @@ type JellyRadioProps = {
   value?: string;
   defaultValue?: string;
   onChange?: (value: string, index: number) => void;
+  /** Called when the already-selected item is clicked again (onChange doesn't fire for that). */
+  onReselect?: (value: string, index: number) => void;
   chipColor?: string;
   activeColor?: string;
   textColor?: string;
@@ -69,6 +71,7 @@ export default function JellyRadio({
   value,
   defaultValue,
   onChange,
+  onReselect,
   chipColor = "#27272a",
   activeColor = "#f5f5f5",
   textColor = "#f5f5f5",
@@ -184,7 +187,11 @@ export default function JellyRadio({
   );
 
   const commit = (i: number, instant: boolean) => {
-    if (disabled || i === at || !list[i] || list[i].disabled) return;
+    if (disabled || !list[i] || list[i].disabled) return;
+    if (i === at) {
+      onReselect?.(list[i].value, i);
+      return;
+    }
     applied.current = i;
     apply(i, instant);
     if (value === undefined) setInner(list[i].value);
