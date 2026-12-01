@@ -1,8 +1,12 @@
+"use client";
+
+import { useEffect, useRef } from "react";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { GithubIcon, Linkedin01Icon } from "@hugeicons/core-free-icons";
 import { PROFILE /* , spotifyEmbedUrl */ } from "../profile";
 import LocalTime from "./LocalTime";
 import SplitText from "./SplitText";
+import { DOCK_ARRIVE } from "./Dock";
 import "./ProfileBento.css";
 
 // Letter-by-letter rise (React Bits SplitText) for the bento words, as they scroll into view.
@@ -19,8 +23,22 @@ export default function ProfileBento() {
   // const embed = PROFILE.spotifyUrl ? spotifyEmbedUrl(PROFILE.spotifyUrl) : null;
   // const collageSlots = PROFILE.collages.length ? PROFILE.collages : Array.from({ length: 4 }, () => null);
 
+  // Clicking Reach Me in the dock: every tile plays its hover shine once, straight away.
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const onArrive = (e: Event) => {
+      const el = ref.current;
+      if (!el || (e as CustomEvent<string>).detail !== "profile") return;
+      el.removeAttribute("data-gloss");
+      void el.offsetWidth; // restart the animation if it played before
+      el.setAttribute("data-gloss", "");
+    };
+    window.addEventListener(DOCK_ARRIVE, onArrive);
+    return () => window.removeEventListener(DOCK_ARRIVE, onArrive);
+  }, []);
+
   return (
-    <div className="bento">
+    <div ref={ref} className="bento">
       {socials.length ? (
         <div className="bento__tile bento__socials">
           <SplitText tag="span" className="bento__label" text="Find me on," textAlign="left" {...RISE} />

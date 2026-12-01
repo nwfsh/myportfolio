@@ -17,6 +17,9 @@ const SECTIONS = [
 // wobble through every section in between. Released on scrollend, or after this long.
 const LOCK_MS = 1200;
 
+// Fired on window, with the section id as detail, the moment a section is picked in the dock.
+export const DOCK_ARRIVE = "dock:arrive";
+
 // The section under the middle of the viewport.
 function sectionAtCentre() {
   const mid = window.innerHeight / 2;
@@ -62,6 +65,8 @@ export default function Dock() {
     setActive(id);
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
     history.replaceState(null, "", `#${id}`);
+    // Tell the section it was picked, straight away (the Reach Me tiles shine as the page scrolls).
+    window.dispatchEvent(new CustomEvent(DOCK_ARRIVE, { detail: id }));
   };
 
   return (
@@ -75,6 +80,7 @@ export default function Dock() {
         }))}
         value={active}
         onChange={go}
+        onReselect={go} // clicking the current section again still scrolls there and shines
         chipColor="#f4f4f5"
         activeColor="#18181b"
         textColor="#3f3f46"
