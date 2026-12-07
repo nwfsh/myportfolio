@@ -3,12 +3,13 @@
 // Adapted from React Bits (https://reactbits.dev) — AccordionGallery, turned sideways (a column
 // of horizontal strips) and made to hold a project: the title/labels always show, and the
 // open strip reveals the description and stack. The image (or grey placeholder) is the backdrop.
-import { useCallback, useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { gsap } from "gsap";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { PlayCircleIcon } from "@hugeicons/core-free-icons";
 import { CATEGORIES, type Project } from "../projects";
 import ProjectModal from "./ProjectModal";
+import RepoLink from "./RepoLink";
 import { rich } from "./rich";
 import { setHueSync } from "./hueSync";
 import "./ProjectAccordion.css";
@@ -201,6 +202,8 @@ export default function ProjectAccordion({
       const size = Math.max(140, usable * Math.min(Math.max(expandRatio, 0.2), 0.9) * 1.22);
       mediaSizeRef.current = size;
       el.style.setProperty("--ag-media-size", `${size}px`);
+      // The open strip's final height: Chrome sizes the video column from this, not the live height.
+      el.style.setProperty("--pa-open-h", `${usable * Math.min(Math.max(expandRatio, 0.2), 0.9)}px`);
       applyLayout(!firstRunRef.current);
     };
     measure();
@@ -215,6 +218,34 @@ export default function ProjectAccordion({
   }, [applyLayout]);
 
   useEffect(() => () => void tlRef.current?.kill(), []);
+
+  // Chrome (desktop) only: the text column snaps to its new width instead of animating it (which
+  // re-wraps all the text every frame; see ProjectAccordion.css), so the date would jump. Instead it
+  // glides from where it was to its new place with a transform, which is cheap. Each strip's date
+  // position is remembered after every change; the slide starts from wherever it visibly was.
+  const datePosRef = useRef(new Map<HTMLElement, { x: number; y: number }>());
+  useLayoutEffect(() => {
+    if (document.documentElement.dataset.engine !== "blink") return;
+    const glide = !reducedRef.current && !window.matchMedia("(max-width: 640px)").matches;
+    panelRefs.current.slice(0, count).forEach((panel) => {
+      const date = panel?.querySelector<HTMLElement>(".pa-date");
+      if (!panel || !date) return;
+      const shownX = Number(gsap.getProperty(date, "x")) || 0;
+      const shownY = Number(gsap.getProperty(date, "y")) || 0;
+      gsap.killTweensOf(date);
+      gsap.set(date, { x: 0, y: 0 });
+      const box = panel.getBoundingClientRect();
+      const r = date.getBoundingClientRect();
+      const now = { x: r.left - box.left, y: r.top - box.top };
+      const was = datePosRef.current.get(date);
+      datePosRef.current.set(date, now);
+      if (!glide || !was) return;
+      const dx = was.x + shownX - now.x;
+      const dy = was.y + shownY - now.y;
+      if (Math.abs(dx) < 1 && Math.abs(dy) < 1) return;
+      gsap.fromTo(date, { x: dx, y: dy }, { x: 0, y: 0, duration: 0.45, ease: "power3.out" });
+    });
+  }, [active, count, orderKey]);
 
   const onKeyDown = (i: number, e: KeyboardEvent<HTMLDivElement>) => {
     let next: number | null = null;
@@ -294,8 +325,14 @@ export default function ProjectAccordion({
                 }}
               >
                 {p.image ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={p.image} alt="" draggable={false} />
+                  <>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={p.image} alt="" draggable={false} />
+                    {/* Grey copy, Chrome only (hidden elsewhere): cross-fades over the colour image
+                        instead of animating a grayscale filter. See ProjectAccordion.css. */}
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img className="pa-panel__gray" src={p.image} alt="" draggable={false} />
+                  </>
                 ) : null}
               </span>
               <span className="pa-panel__overlay" />
@@ -360,6 +397,8 @@ export default function ProjectAccordion({
                     </span>
                   ))}
                   {p.status ? <span className="pa-badge pa-badge--status">{p.status}</span> : null}
+                  {/* Phones only; wider screens show it in the card's corner (below). */}
+                  {p.github ? <RepoLink href={p.github} title={p.title} className="pa-repo--inline" /> : null}
                 </div>
                 {/* The spark: pitch view only. Hidden rather than removed in technical view, since
                     GSAP owns the opacity of these children. */}
@@ -375,6 +414,9 @@ export default function ProjectAccordion({
             {/* Right column on the open strip (not the backdrop): the stack above a framed preview,
                 or a "coming soon" box for projects without a video yet. The stack moves here from
                 under the title when the strip opens. */}
+            {/* GitHub logo in the top-right corner, faded in with the open strip. */}
+            {p.github ? <RepoLink href={p.github} title={p.title} className="pa-repo--corner" /> : null}
+
             <div className="pa-side">
               {tags}
               {p.video ? (

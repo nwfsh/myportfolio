@@ -168,6 +168,14 @@ html[data-engine="blink"] .pa-panel::after {
   -webkit-user-drag: none;
 }
 
+/* Grey copy of the image, used in Chrome only (see the Chrome block at the end). */
+.pa-panel__media .pa-panel__gray {
+  display: none;
+  position: absolute;
+  inset: 0;
+  filter: grayscale(1);
+}
+
 /* Washes out collapsed strips and lightens the left side so the dark text stays readable over any image. */
 .pa-panel__overlay {
   position: absolute;
@@ -203,6 +211,24 @@ html[data-engine="blink"] .pa-panel::after {
 .pa-head h3 {
   font-size: clamp(1.3rem, 1.8vw, 1.8rem);
   line-height: 1.2;
+}
+
+/* GitHub logo (RepoLink.tsx): the card's corner (see .pa-repo--corner) and the pop-up's tag row. */
+.repo-link {
+  display: inline-flex;
+  align-self: center;
+  color: #71717a;
+  transition: color 150ms ease;
+}
+
+.repo-link:hover {
+  color: #18181b;
+}
+
+.repo-link:focus-visible {
+  outline: 2px solid #18181b;
+  outline-offset: 2px;
+  border-radius: 4px;
 }
 
 /* Date sits at the far right of the title row. */
@@ -248,6 +274,14 @@ html[data-engine="blink"] .pa-panel::after {
 
 .pa-badge {
   border: 1px solid #a1a1aa;
+}
+
+/* The award beside the title: smaller than the other pills so the title row stays one line and the
+   date keeps its place at the top right. */
+.pa-head .pa-badge {
+  padding: 1px 6px;
+  font-size: 0.62rem;
+  white-space: nowrap;
 }
 
 .pa-badge--status {
@@ -448,6 +482,31 @@ html[data-engine="blink"] .pa-panel::after {
   opacity: 1;
 }
 
+/* The card's GitHub logo (RepoLink.tsx): top-right corner, shown with the open strip like the
+   right column. The copy in the tag row is for phones. */
+.pa-repo--corner {
+  position: absolute;
+  z-index: 2;
+  top: 12px;
+  right: 16px;
+  opacity: 0;
+  visibility: hidden; /* out of the tab order while closed; flips after the fade-out */
+  transition:
+    opacity 300ms ease,
+    visibility 0s linear 300ms,
+    color 150ms ease;
+}
+
+.pa-panel--active .pa-repo--corner {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.pa-repo--inline {
+  display: none;
+}
+
 .pa-video {
   aspect-ratio: var(--pa-video-ar, 1280 / 736);
   border-radius: 10px;
@@ -514,6 +573,15 @@ html[data-engine="blink"] .pa-panel::after {
    opens its write-up, Read more and video (or "coming soon") under it and closes the others;
    tapping the open one closes it. No GSAP sizing, 3D tilt or container sizing here. */
 @media (max-width: 640px) {
+  /* The card's corner holds the date and chevron here, so the GitHub logo joins the tag row. */
+  .pa-repo--corner {
+    display: none;
+  }
+
+  .pa-repo--inline {
+    display: inline-flex;
+  }
+
   .project-accordion {
     height: auto !important;
     perspective: none;
@@ -593,5 +661,46 @@ html[data-engine="blink"] .pa-panel::after {
   .pa-panel,
   .pa-panel__media {
     will-change: auto;
+  }
+}
+
+/* Chrome (desktop) only: cheaper versions of the costly parts of opening a strip. Chromium does
+   much more work per frame for these than Safari; Safari and phones are untouched. */
+@media (min-width: 641px) {
+  /* Changes inside one strip can't affect layout or painting outside it, so each frame of the
+     resize does less work. */
+  html[data-engine="blink"] .pa-panel {
+    contain: layout paint;
+  }
+
+  /* Grey <-> colour: fade a grey copy of the image over the colour one (opacity is cheap) instead
+     of animating filter: grayscale(), which re-renders the image every frame. --ag-gray is still
+     what GSAP animates. */
+  html[data-engine="blink"] .pa-panel__media {
+    filter: none;
+    will-change: transform;
+  }
+
+  html[data-engine="blink"] .pa-panel__media .pa-panel__gray {
+    display: block;
+    opacity: var(--ag-gray);
+    will-change: opacity;
+  }
+
+  /* The text column snaps to its new width rather than animating it (that re-wraps every line of
+     text each frame); the date glides to its new place instead (ProjectAccordion.tsx), and the
+     stack under the title folds instantly while the new content fades in. */
+  html[data-engine="blink"] .pa-panel[data-has-video] .pa-content {
+    transition: opacity 300ms ease;
+  }
+
+  html[data-engine="blink"] .pa-panel[data-has-video] .pa-content > .pa-tags {
+    transition: opacity 200ms ease;
+  }
+
+  /* Size the video column for the open strip's final height (--pa-open-h, set in
+     ProjectAccordion.tsx) instead of the live one, so it isn't resized every frame as it grows. */
+  html[data-engine="blink"] .pa-side {
+    width: min(46cqw, (var(--pa-open-h, 400px) - 40px - 64px) * var(--pa-video-ar, 1280 / 736));
   }
 }

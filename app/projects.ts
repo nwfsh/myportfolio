@@ -46,6 +46,8 @@ export type Project = {
   video?: string;
   // First frame of the video, shown in the box until the video has loaded.
   poster?: string;
+  // Optional GitHub repo: a GitHub logo linking to it sits in the open card's top-right corner and the pop-up's tag row.
+  github?: string;
   // Optional small badges shown next to the category labels.
   award?: string;
   status?: string;
@@ -54,6 +56,7 @@ export type Project = {
 export const PROJECTS: Project[] = [
     // {
     //     title: "Feedle",
+    //     github: "https://github.com/nwfsh/feedle",
     //     date: "Sep 2026 – Present",
     //     kind: "Personal project",
     //     status: "In progress",
@@ -80,6 +83,7 @@ export const PROJECTS: Project[] = [
     // },
     {
         title: "Pickture",
+        github: "https://github.com/nwfsh/pikture",
         date: "StormHacks · 2026",
         kind: "Hackathon project",
         description:
@@ -118,6 +122,7 @@ export const PROJECTS: Project[] = [
     },
     {
         title: "BlindEye",
+        github: "https://github.com/nwfsh/blindeye",
         date: "Sep 2026 – Present",
         kind: "Personal project",
         description:
@@ -145,6 +150,7 @@ export const PROJECTS: Project[] = [
     },
     {
         title: "SoCurious",
+        github: "https://github.com/nwfsh/socurious",
         date: "Aug 2026",
         kind: "Personal project",
         video: new URL("../data/socurious.mp4", import.meta.url).href,
@@ -174,6 +180,7 @@ export const PROJECTS: Project[] = [
     },
     {
         title: "Eepy",
+        github: "https://github.com/nwfsh/eepy",
         kind: "Personal project",
         date: "May 2026 – Present",
         description:
@@ -201,6 +208,7 @@ export const PROJECTS: Project[] = [
     },
     {
         title: "Matchie",
+        github: "https://github.com/nwfsh/matchie",
         date: "YouCode · Apr 2026",
         kind: "Hackathon project",
         award: "Diversity in CS Winner",
@@ -229,6 +237,7 @@ export const PROJECTS: Project[] = [
     },
     {
         title: "TravelWrap",
+        github: "https://github.com/nwfsh/travelwrap",
         date: "Feb – Apr 2026",
         kind: "School project",
         video: new URL("../data/travelwrap.mp4", import.meta.url).href,
@@ -255,6 +264,7 @@ export const PROJECTS: Project[] = [
     },
     {
         title: "LateTrack",
+        github: "https://github.com/nwfsh/latetrack",
         date: "Jan – Apr 2024",
         kind: "School project",
         video: new URL("../data/latetrack.mp4", import.meta.url).href,
