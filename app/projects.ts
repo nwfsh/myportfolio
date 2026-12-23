@@ -82,6 +82,40 @@ export const PROJECTS: Project[] = [
     //     ],
     // },
     {
+        title: "SoCurious",
+        github: "https://github.com/nwfsh/socurious",
+        date: "Aug 2026 – Dec 2026",
+        kind: "Personal project",
+        video: new URL("../data/socurious.mp4", import.meta.url).href,
+        poster: new URL("../data/socurious-poster.jpg", import.meta.url).href,
+        description:
+            "It's **We're Not Really Strangers with a bottomless box**: an **endless deck of conversation questions**, pulled from across the internet, cleaned up, and filtered by **models I trained myself** so only questions that help you get to know someone make it in. Pick how deep you want to go (**Surface Level, Diving Deeper or Abyss**) and start drawing cards.",
+        // Hidden for now — uncomment to show "The Spark" dropdown.
+        // spark:
+        //   "Everyone's obsession with bringing this particular game to bonding events. I adore it because it takes the pressure off figuring out what to say, and I wanted that feeling anytime, with questions that never run out.",
+        technical:
+            "A **Python ETL pipeline** that collects questions from **Reddit and Lemmy**, cleans them, and runs them through **two classifiers trained on my own hand-labelled data** (**scikit-learn**, sentence embeddings). A **FastAPI** backend serves them from **PostgreSQL** on **Neon**, and **GitHub Actions** runs the pipeline daily.",
+        points: [
+            "Improved duplicate detection by replacing fuzzy string matching (comparing spelling) with **sentence embeddings** using **all-MiniLM-L6-v2** (comparing meaning). In a test on 1,212 questions, this **caught 50% more duplicates** without flagging extra false matches.",
+            "Replaced my hand-written regex filters with a **classifier for questions aimed at one group** (like \"Ladies, ...\"), trained on **~600 questions I labelled by hand**. On a locked test set it serves questions at **89% precision and 92% recall** (up from 82% precision with the old rules), after comparing Naive Bayes, logistic regression and gradient boosting with **nested cross-validation**.",
+            "Trained a second model that keeps only **personal questions** (ones where the answer tells you about the person). **Sentence embeddings beat every word-based model** (0.94 average precision vs 0.91), reaching **97% precision at 57% recall**, against 47% precision for serving everything.",
+            "Built a **local Llama rewriter** that suggests keep, rewrite or drop for questions that assume your gender or who you like, with a review app so **I approve every change** before it goes live.",
+            "Switched to **Lemmy's public API** when Reddit shut down its RSS feeds in November 2026, with no changes needed to the rest of the pipeline.",
+            "Redesigned the site around a **box of question cards** with three intimacy levels, and I'm **labelling my own depth data** to replace the pretrained intimacy score, which ranked sex questions above real vulnerability.",
+        ],
+        categories: ["data", "ml-ai", "full-stack"],
+        tags: [
+            "Python",
+            "FastAPI",
+            "PostgreSQL (Neon)",
+            "scikit-learn",
+            "Hugging Face",
+            "React",
+            "TypeScript",
+            "GitHub Actions",
+        ],
+    },
+    {
         title: "Pickture",
         github: "https://github.com/nwfsh/pikture",
         date: "StormHacks · 2026",
@@ -146,40 +180,6 @@ export const PROJECTS: Project[] = [
             "Hugging Face",
             "dbt",
             "BigQuery",
-        ],
-    },
-    {
-        title: "SoCurious",
-        github: "https://github.com/nwfsh/socurious",
-        date: "Aug 2026 – Dec 2026",
-        kind: "Personal project",
-        video: new URL("../data/socurious.mp4", import.meta.url).href,
-        poster: new URL("../data/socurious-poster.jpg", import.meta.url).href,
-        description:
-            "It's **We're Not Really Strangers with a bottomless box**: an **endless deck of conversation questions**, pulled from across the internet, cleaned up, and filtered by **models I trained myself** so only questions that help you get to know someone make it in. Pick how deep you want to go (**Surface Level, Diving Deeper or Abyss**) and start drawing cards.",
-        // Hidden for now — uncomment to show "The Spark" dropdown.
-        // spark:
-        //   "Everyone's obsession with bringing this particular game to bonding events. I adore it because it takes the pressure off figuring out what to say, and I wanted that feeling anytime, with questions that never run out.",
-        technical:
-            "A **Python ETL pipeline** that collects questions from **Reddit and Lemmy**, cleans them, and runs them through **two classifiers trained on my own hand-labelled data** (**scikit-learn**, sentence embeddings). A **FastAPI** backend serves them from **PostgreSQL** on **Neon**, and **GitHub Actions** runs the pipeline daily.",
-        points: [
-            "Improved duplicate detection by replacing fuzzy string matching (comparing spelling) with **sentence embeddings** using **all-MiniLM-L6-v2** (comparing meaning). In a test on 1,212 questions, this **caught 50% more duplicates** without flagging extra false matches.",
-            "Replaced my hand-written regex filters with a **classifier for questions aimed at one group** (like \"Ladies, ...\"), trained on **~600 questions I labelled by hand**. On a locked test set it serves questions at **89% precision and 92% recall** (up from 82% precision with the old rules), after comparing Naive Bayes, logistic regression and gradient boosting with **nested cross-validation**.",
-            "Trained a second model that keeps only **personal questions** (ones where the answer tells you about the person). **Sentence embeddings beat every word-based model** (0.94 average precision vs 0.91), reaching **97% precision at 57% recall**, against 47% precision for serving everything.",
-            "Built a **local Llama rewriter** that suggests keep, rewrite or drop for questions that assume your gender or who you like, with a review app so **I approve every change** before it goes live.",
-            "Switched to **Lemmy's public API** when Reddit shut down its RSS feeds in November 2026, with no changes needed to the rest of the pipeline.",
-            "Redesigned the site around a **box of question cards** with three intimacy levels, and I'm **labelling my own depth data** to replace the pretrained intimacy score, which ranked sex questions above real vulnerability.",
-        ],
-        categories: ["data", "ml-ai", "full-stack"],
-        tags: [
-            "Python",
-            "FastAPI",
-            "PostgreSQL (Neon)",
-            "scikit-learn",
-            "Hugging Face",
-            "React",
-            "TypeScript",
-            "GitHub Actions",
         ],
     },
     {
