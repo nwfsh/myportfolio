@@ -46,8 +46,10 @@ export type Project = {
   video?: string;
   // First frame of the video, shown in the box until the video has loaded.
   poster?: string;
-  // Optional GitHub repo: a GitHub logo linking to it sits in the open card's top-right corner and the pop-up's tag row.
+  // Optional GitHub repo and live site: a GitHub logo and a globe linking to them sit in the open
+  // card's top-right corner and the pop-up's tag row (components/ProjectLinks.tsx).
   github?: string;
+  website?: string;
   // Optional small badges shown next to the category labels.
   award?: string;
   status?: string;
@@ -84,6 +86,7 @@ export const PROJECTS: Project[] = [
     {
         title: "SoCurious",
         github: "https://github.com/nwfsh/socurious",
+        website: "https://socurious.cc",
         date: "Aug 2026 – Dec 2026",
         kind: "Personal project",
         video: new URL("../data/socurious.mp4", import.meta.url).href,

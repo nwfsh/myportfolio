@@ -213,7 +213,7 @@ html[data-engine="blink"] .pa-panel::after {
   line-height: 1.2;
 }
 
-/* GitHub logo (RepoLink.tsx): the card's corner (see .pa-repo--corner) and the pop-up's tag row. */
+/* Link icons (GitHub logo, site globe): the card's corner (see .pa-repo--corner) and the pop-up's tag row. */
 .repo-link {
   display: inline-flex;
   align-self: center;
@@ -229,6 +229,14 @@ html[data-engine="blink"] .pa-panel::after {
   outline: 2px solid #18181b;
   outline-offset: 2px;
   border-radius: 4px;
+}
+
+/* Site globe + GitHub logo side by side (ProjectLinks.tsx). */
+.project-links {
+  display: inline-flex;
+  align-items: center;
+  align-self: center;
+  gap: 10px;
 }
 
 /* Date sits at the far right of the title row. */
@@ -482,7 +490,7 @@ html[data-engine="blink"] .pa-panel::after {
   opacity: 1;
 }
 
-/* The card's GitHub logo (RepoLink.tsx): top-right corner, shown with the open strip like the
+/* The card's site + GitHub links (ProjectLinks.tsx): top-right corner, shown with the open strip like the
    right column. The copy in the tag row is for phones. */
 .pa-repo--corner {
   position: absolute;

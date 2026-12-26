@@ -9,7 +9,7 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { PlayCircleIcon } from "@hugeicons/core-free-icons";
 import { CATEGORIES, type Project } from "../projects";
 import ProjectModal from "./ProjectModal";
-import RepoLink from "./RepoLink";
+import ProjectLinks from "./ProjectLinks";
 import { rich } from "./rich";
 import { setHueSync } from "./hueSync";
 import "./ProjectAccordion.css";
@@ -398,7 +398,7 @@ export default function ProjectAccordion({
                   ))}
                   {p.status ? <span className="pa-badge pa-badge--status">{p.status}</span> : null}
                   {/* Phones only; wider screens show it in the card's corner (below). */}
-                  {p.github ? <RepoLink href={p.github} title={p.title} className="pa-repo--inline" /> : null}
+                  <ProjectLinks project={p} className="pa-repo--inline" />
                 </div>
                 {/* The spark: pitch view only. Hidden rather than removed in technical view, since
                     GSAP owns the opacity of these children. */}
@@ -414,8 +414,8 @@ export default function ProjectAccordion({
             {/* Right column on the open strip (not the backdrop): the stack above a framed preview,
                 or a "coming soon" box for projects without a video yet. The stack moves here from
                 under the title when the strip opens. */}
-            {/* GitHub logo in the top-right corner, faded in with the open strip. */}
-            {p.github ? <RepoLink href={p.github} title={p.title} className="pa-repo--corner" /> : null}
+            {/* Site and GitHub links in the top-right corner, faded in with the open strip. */}
+            <ProjectLinks project={p} className="pa-repo--corner" />
 
             <div className="pa-side">
               {tags}

@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { CATEGORIES, type Project } from "../projects";
 import { rich } from "./rich";
-import RepoLink from "./RepoLink";
+import ProjectLinks from "./ProjectLinks";
 import { setHueSync } from "./hueSync";
 import "./ProjectModal.css";
 
@@ -71,7 +71,7 @@ export default function ProjectModal({
           ))}
           {p.award ? <span className="pa-badge">{p.award}</span> : null}
           {p.status ? <span className="pa-badge pa-badge--status">{p.status}</span> : null}
-          {p.github ? <RepoLink href={p.github} title={p.title} /> : null}
+          <ProjectLinks project={p} />
         </div>
 
         {p.video ? (
